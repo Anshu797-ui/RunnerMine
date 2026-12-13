@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#071522">
+  <title>SHADOW RUN 3D</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div id="game"></div>
+
+  <div id="loading" class="screen">
+    <div class="panel">
+      <h1>SHADOW RUN 3D</h1>
+      <p>Loading game...</p>
+    </div>
+  </div>
+
+  <div id="menu" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">LOST MOUNTAINS</div>
+      <h1>SHADOW RUN <span>3D</span></h1>
+      <p class="subtitle">Cross the bridge. Survive the mountains.</p>
+      <button id="startBtn" class="primary">START RUN</button>
+      <button id="marketBtn">CHARACTER MARKET</button>
+      <button id="settingsBtn">SETTINGS</button>
+      <p class="hint">Swipe to move • Swipe up to jump • Swipe down to slide</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="stat">
+      <small>SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat">
+      <small>COINS</small>
+      <strong id="coins">0</strong>
+    </div>
+    <button id="pauseBtn" class="pause">Ⅱ</button>
+  </div>
+
+  <div id="weatherLabel" class="weather hidden">SNOW</div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <button id="resumeBtn" class="primary">RESUME</button>
+      <button id="homeBtn">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="over" class="screen hidden">
+    <div class="panel">
+      <h1>GAME OVER</h1>
+      <p>Your score</p>
+      <strong id="finalScore" class="final-score">0</strong>
+      <button id="retryBtn" class="primary">RUN AGAIN</button>
+      <button id="overHomeBtn">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="market" class="screen hidden">
+    <div class="panel wide">
+      <h1>CHARACTER MARKET</h1>
+      <p>Every character is free.</p>
+      <div id="characters"></div>
+      <button id="marketBack">BACK</button>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hidden">
+    <div class="panel">
+      <h1>SETTINGS</h1>
+      <label class="setting-row">
+        Sound
+        <input type="checkbox" id="soundToggle" checked>
+      </label>
+      <label class="setting-row">
+        Graphics
+        <select id="qualityToggle">
+          <option value="low">Performance</option>
+          <option value="high" selected>High</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        Weather
+        <select id="weatherToggle">
+          <option value="AUTO">AUTO</option>
+          <option value="SNOW">SNOW</option>
+          <option value="RAIN">RAIN</option>
+          <option value="CLEAR">CLEAR</option>
+        </select>
+      </label>
+      <button id="settingsBack">BACK</button>
+    </div>
+  </div>
+
+  <div id="errorScreen" class="screen hidden">
+    <div class="panel">
+      <h1>GAME ERROR</h1>
+      <p id="errorMessage">Unknown error</p>
+      <button onclick="location.reload()">RELOAD</button>
+    </div>
+  </div>
+
+  <script type="module">
+    const loading = document.getElementById("loading");
+    const errorScreen = document.getElementById("errorScreen");
+    const errorMessage = document.getElementById("errorMessage");
+
+    try {
+      await import("./game.js");
+      loading.classList.add("hidden");
+    } catch (error) {
+      console.error(error);
+      loading.classList.add("hidden");
+      errorScreen.classList.remove("hidden");
+      errorMessage.textContent = error.stack || error.message || String(error);
+    }
+  </script>
+
+</body>
+</html>
